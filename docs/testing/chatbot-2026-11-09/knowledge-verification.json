@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-09",
+  "source": "src/agents/document/penyakit-pages.json",
+  "collection": "anabulcare-penyakit-diseases",
+  "collectionStatus": "green",
+  "points": 50,
+  "expectedDocuments": 50,
+  "foundDocuments": 50,
+  "textOrMetadataMismatches": [],
+  "operation": "read-only comparison; no ingestion"
+}

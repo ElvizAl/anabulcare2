@@ -6,6 +6,8 @@
     "#/*": "./src/*"
   },
   "scripts": {
+    "test:chat": "node --experimental-strip-types --test tests/chat-request.test.ts",
+    "test:tools": "node --experimental-strip-types --test tests/consultation.test.ts",
     "rag:ingest": "bun src/agents/rag/ingest.ts",
     "rag:search": "bun src/agents/rag/search.ts",
     "test:ingest": "node --experimental-strip-types --test tests/ingest.test.ts",

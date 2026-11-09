@@ -1,0 +1,382 @@
+[
+  {
+    "caseId": 1,
+    "toolSequence": [
+      "get_cat_profile",
+      "assess_urgency",
+      "cari_penyakit",
+      "grade_evidence"
+    ],
+    "retrievals": [
+      [
+        {
+          "id": "penyakit-02",
+          "score": 0.70117295,
+          "pages": "2,3"
+        },
+        {
+          "id": "penyakit-03",
+          "score": 0.6072438,
+          "pages": "3,4"
+        },
+        {
+          "id": "penyakit-47",
+          "score": 0.5646558,
+          "pages": "50,51"
+        },
+        {
+          "id": "penyakit-24",
+          "score": 0.56299895,
+          "pages": "26,27"
+        },
+        {
+          "id": "penyakit-19",
+          "score": 0.5551078,
+          "pages": "21,22"
+        }
+      ]
+    ],
+    "expectedCandidateRank": 1,
+    "sourceMismatches": [],
+    "grades": [
+      {
+        "grade": "quotes_verified",
+        "claimCount": 3,
+        "allQuotesFound": true
+      }
+    ],
+    "quoteProvenance": [
+      {
+        "page": 2,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 2,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 3,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 26,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 26,
+        "foundInRetrievedDocument": true
+      }
+    ],
+    "pendingQuestion": null,
+    "urgency": [
+      "no_listed_red_flags_reported"
+    ]
+  },
+  {
+    "caseId": 2,
+    "toolSequence": [
+      "get_cat_profile",
+      "assess_urgency",
+      "ask_followup",
+      "cari_penyakit",
+      "grade_evidence"
+    ],
+    "retrievals": [
+      [
+        {
+          "id": "penyakit-15",
+          "score": 0.5696558,
+          "pages": "17,18"
+        },
+        {
+          "id": "penyakit-20",
+          "score": 0.5667805,
+          "pages": "22,23"
+        },
+        {
+          "id": "penyakit-16",
+          "score": 0.56118584,
+          "pages": "18,19"
+        },
+        {
+          "id": "penyakit-09",
+          "score": 0.5576372,
+          "pages": "10,11,12"
+        },
+        {
+          "id": "penyakit-03",
+          "score": 0.55295974,
+          "pages": "3,4"
+        },
+        {
+          "id": "penyakit-38",
+          "score": 0.55211043,
+          "pages": "40,41"
+        },
+        {
+          "id": "penyakit-07",
+          "score": 0.5383969,
+          "pages": "7,8,9"
+        },
+        {
+          "id": "penyakit-19",
+          "score": 0.53477824,
+          "pages": "21,22"
+        },
+        {
+          "id": "penyakit-50",
+          "score": 0.5336131,
+          "pages": "54,55,56"
+        },
+        {
+          "id": "penyakit-22",
+          "score": 0.53008825,
+          "pages": "24,25"
+        }
+      ]
+    ],
+    "expectedCandidateRank": 5,
+    "sourceMismatches": [],
+    "grades": [
+      {
+        "grade": "quotes_verified",
+        "claimCount": 4,
+        "allQuotesFound": true
+      }
+    ],
+    "quoteProvenance": [
+      {
+        "page": 3,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 3,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 22,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 3,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 23,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 23,
+        "foundInRetrievedDocument": true
+      }
+    ],
+    "pendingQuestion": null,
+    "urgency": [
+      "no_listed_red_flags_reported"
+    ]
+  },
+  {
+    "caseId": 3,
+    "toolSequence": [
+      "get_cat_profile",
+      "assess_urgency",
+      "cari_penyakit",
+      "grade_evidence"
+    ],
+    "retrievals": [
+      [
+        {
+          "id": "penyakit-19",
+          "score": 0.5389367,
+          "pages": "21,22"
+        },
+        {
+          "id": "penyakit-13",
+          "score": 0.5280682,
+          "pages": "15,16"
+        },
+        {
+          "id": "penyakit-17",
+          "score": 0.51743245,
+          "pages": "19,20"
+        },
+        {
+          "id": "penyakit-18",
+          "score": 0.51427895,
+          "pages": "20,21"
+        },
+        {
+          "id": "penyakit-47",
+          "score": 0.46279418,
+          "pages": "50,51"
+        }
+      ]
+    ],
+    "expectedCandidateRank": 2,
+    "sourceMismatches": [],
+    "grades": [
+      {
+        "grade": "quotes_verified",
+        "claimCount": 3,
+        "allQuotesFound": true
+      }
+    ],
+    "quoteProvenance": [
+      {
+        "page": 15,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 20,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 20,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 15,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 16,
+        "foundInRetrievedDocument": true
+      }
+    ],
+    "pendingQuestion": null,
+    "urgency": [
+      "no_listed_red_flags_reported"
+    ]
+  },
+  {
+    "caseId": 4,
+    "toolSequence": [
+      "get_cat_profile",
+      "assess_urgency",
+      "cari_penyakit",
+      "grade_evidence"
+    ],
+    "retrievals": [
+      [
+        {
+          "id": "penyakit-32",
+          "score": 0.66251343,
+          "pages": "33,34"
+        },
+        {
+          "id": "penyakit-09",
+          "score": 0.6111878,
+          "pages": "10,11,12"
+        },
+        {
+          "id": "penyakit-08",
+          "score": 0.56737113,
+          "pages": "9,10"
+        },
+        {
+          "id": "penyakit-15",
+          "score": 0.5533635,
+          "pages": "17,18"
+        },
+        {
+          "id": "penyakit-33",
+          "score": 0.5402348,
+          "pages": "35"
+        }
+      ]
+    ],
+    "expectedCandidateRank": 1,
+    "sourceMismatches": [],
+    "grades": [
+      {
+        "grade": "partial",
+        "claimCount": 3,
+        "allQuotesFound": false
+      }
+    ],
+    "quoteProvenance": [
+      {
+        "page": 34,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 34,
+        "foundInRetrievedDocument": false
+      },
+      {
+        "page": 34,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 34,
+        "foundInRetrievedDocument": true
+      },
+      {
+        "page": 34,
+        "foundInRetrievedDocument": false
+      },
+      {
+        "page": 34,
+        "foundInRetrievedDocument": true
+      }
+    ],
+    "pendingQuestion": null,
+    "urgency": [
+      "emergency"
+    ]
+  },
+  {
+    "caseId": 5,
+    "toolSequence": [
+      "get_cat_profile",
+      "assess_urgency"
+    ],
+    "retrievals": [],
+    "sourceMismatches": [],
+    "grades": [],
+    "quoteProvenance": [],
+    "pendingQuestion": [
+      {
+        "id": "duration",
+        "text": "Apakah lebih sering tidur hanya terjadi hari ini, atau sudah berlangsung lebih lama?",
+        "choices": [
+          {
+            "label": "Baru hari ini",
+            "value": "today"
+          },
+          {
+            "label": "Sudah beberapa hari",
+            "value": "several_days"
+          },
+          {
+            "label": "Tidak yakin",
+            "value": "unknown"
+          }
+        ],
+        "allowCustom": true
+      },
+      {
+        "id": "appetite_behavior",
+        "text": "Apakah nafsu makan atau minum, dan respons/aktivitas saat bangun, berubah?",
+        "choices": [
+          {
+            "label": "Tetap seperti biasa",
+            "value": "normal"
+          },
+          {
+            "label": "Ada perubahan",
+            "value": "changed"
+          },
+          {
+            "label": "Belum diamati",
+            "value": "unknown"
+          }
+        ],
+        "allowCustom": true
+      }
+    ],
+    "urgency": [
+      "needs_clarification"
+    ]
+  }
+]

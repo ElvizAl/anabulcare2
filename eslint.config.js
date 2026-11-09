@@ -19,6 +19,8 @@ export default [
       'eslint.config.js',
       'prettier.config.js',
       '.reference-last/**',
+      '.reference-kucing/**',
+      '.auth-check/**',
       'src/generated/**',
       '.output/**',
       '.tanstack/**',

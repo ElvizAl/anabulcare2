@@ -28,7 +28,27 @@ Jangan commit `.env`. Gunakan database/schema khusus AnabulCare agar terpisah da
 - Semua server function memeriksa session. Pemilik diambil dari session; daftar, update, dan delete selalu dibatasi `userId` akun tersebut.
 - Hapus membutuhkan konfirmasi di halaman. Migrasi `20261109070000_cats` menambah tabel `Cat`, enum, indeks pemilik, dan foreign key ke `users`.
 
-Chatbot dari repo referensi belum dipindahkan.
+## Chat konsultasi
+
+- `/chat` memakai tampilan ruang chat dari `.reference-last`: sidebar riwayat, pilihan kucing, pesan streaming, aktivitas tool, dan navigasi mobile.
+- `/api/chat` membutuhkan session. Server memuat profil kucing milik pengguna dan riwayat dari Prisma memory; riwayat, identitas pengguna, dan continuation dari browser tidak dipercaya.
+- Satu percakapan terikat ke satu kucing. Riwayat tetap dapat dibaca setelah profil dihapus; untuk melanjutkan gunakan chat baru dengan profil yang tersedia.
+- `ask_followup` menampilkan form pertanyaan di chat. Pertanyaan tersimpan selama 24 jam dan dapat dilanjutkan setelah refresh. Continuation hanya disimpan di server, diperiksa kepemilikannya, dan diklaim secara atomik agar jawaban tidak diproses dua kali.
+- Migrasi `20261109100000_chat` menambah tabel percakapan dan Anvia Prisma memory. Isi `OPENAI_API_KEY`, `OPENAI_BASE_URL`, dan `OPENAI_MODEL` untuk model chat. Pencarian membutuhkan konfigurasi embedding/Qdrant dan ingestion yang sudah selesai.
+- Konfigurasi Lens opsional memakai `ANVIA_LENS_BASE_URL`, `ANVIA_LENS_PUBLIC_KEY`, dan `ANVIA_LENS_SECRET_KEY`.
+
+## Tool konsultasi
+
+Agent di `src/agents/lib/agent.ts` dibuat per pengguna dan kucing, serta mendaftarkan lima tool dari `src/agents/tool`:
+
+- `get_cat_profile`: membaca profil kucing yang terikat ke percakapan, dengan pemeriksaan pemilik di server.
+
+- `ask_followup`: pertanyaan lanjutan melalui interaksi Anvia yang menunggu jawaban pengguna.
+- `assess_urgency`: checklist terbatas berdasarkan laporan pengguna; informasi yang belum diketahui tetap `unknown`, dan hasil negatif bukan kesimpulan bahwa kondisi aman.
+- `cari_penyakit`: lima kandidat dari vector store, dibatasi ke sumber JSON proyek ini. Nama penyakit dan halaman sumber disertakan pada hasil.
+- `grade_evidence`: memeriksa keberadaan kutipan pada nomor halaman di JSON OCR lokal. Hasilnya tidak membuktikan bahwa makna klaim benar atau relevan secara medis.
+
+Pencarian menerima store dan embedding model sebagai dependency agar pengujian memakai data sintetis tanpa API eksternal. Pada runtime, agent memakai konfigurasi Qdrant dan Sumopod dari modul RAG yang sama dengan ingestion.
 
 ## Ingestion pengetahuan penyakit
 
@@ -62,6 +82,8 @@ bun run lint
 bun run test:auth
 bun run test:cats
 bun run test:rag
+bun run test:tools
+bun run test:chat
 bun run build
 ```
 

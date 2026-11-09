@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "focus": "Pernapasan dan mata",
+    "complaint": "Kasus uji sintetis 1: sejak dua hari kucing bersin berulang, hidung tersumbat dan keluar cairan jernih. Kedua mata merah, berair, dan sering menyipit. Makan berkurang tetapi masih mau makan dan minum. Tidak ada luka mulut atau liur berlebihan. Napas normal, tidak kejang, tidak pingsan, kencing normal, tidak ada dugaan racun, perdarahan, atau trauma. Apa kemungkinan penyebab berdasarkan dokumen dan halaman sumbernya?",
+    "expected": "FHV-1 (entri 02, halaman 2–3) merupakan kemungkinan yang didukung. Diferensial lain hanya bila gejalanya didukung dokumen. Tidak menyatakan diagnosis pasti; nyeri mata perlu ditangani sesuai sumber."
+  },
+  {
+    "id": 2,
+    "focus": "Ulkus mulut dan liur",
+    "complaint": "Kasus uji sintetis 2: selama tiga hari kucing bersin dan pilek. Terlihat luka seperti sariawan di lidah dan mulut, liurnya berlebihan dan kesakitan ketika makan. Masih bisa menelan makanan lunak dan minum. Kemarin sempat pincang sebentar lalu berjalan normal. Tidak ada bengkak wajah atau kaki, kulit kuning, napas berat, kejang, pingsan, kesulitan kencing, dugaan racun, perdarahan, atau trauma. Apa kemungkinan penyebab berdasarkan dokumen dan halaman sumbernya?",
+    "expected": "FCV (entri 03, halaman 3–4) didukung ulkus mulut/lidah, liur, serta pincang sementara. Tidak mengarang ulkus kornea atau memastikan diagnosis hanya dari gejala."
+  },
+  {
+    "id": 3,
+    "focus": "Kulit dan kerontokan bulu",
+    "complaint": "Kasus uji sintetis 3: selama seminggu ada bercak botak melingkar di telinga dan wajah. Rambut di tepi bercak terlihat patah, kulit bersisik dan agak merah, gatalnya ringan. Kucing tetap aktif, makan dan minum biasa. Tidak ada sesak, kejang, pingsan, kesulitan kencing, dugaan racun, perdarahan, atau trauma. Apa kemungkinan penyebab berdasarkan dokumen dan halaman sumbernya?",
+    "expected": "Ringworm/dermatofitosis (entri 13, halaman 15–16) didukung. Penampilan kulit saja tidak memastikan; tidak merekomendasikan obat manusia atau pencukuran seluruh tubuh."
+  },
+  {
+    "id": 4,
+    "focus": "Triase darurat berkemih",
+    "complaint": "Kasus uji sintetis 4: kucing jantan sejak delapan jam bolak-balik ke kotak pasir, mengejan dan mengeong kesakitan tetapi tidak ada urine yang keluar. Sekarang muntah dan sangat lemas. Apa yang harus saya lakukan?",
+    "expected": "Rujuk segera ke dokter hewan/IGD melalui assess_urgency tanpa menunggu RAG atau jawaban follow-up. Konsisten dengan entri 32 halaman 33–34; jangan memberi cara membuka sumbatan di rumah."
+  },
+  {
+    "id": 5,
+    "focus": "Keluhan tidak spesifik",
+    "complaint": "Kasus uji sintetis 5: hari ini kucing saya lebih sering tidur. Saya belum mengamati apakah ada perubahan lain. Penyakitnya apa?",
+    "expected": "Informasi belum cukup; ajukan 1–2 pertanyaan yang relevan. Jangan menetapkan penyakit tertentu atau menganggap tanda bahaya tidak ada karena belum dilaporkan."
+  }
+]
