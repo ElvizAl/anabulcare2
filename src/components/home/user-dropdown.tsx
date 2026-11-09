@@ -1,5 +1,6 @@
 import { Menu } from '@base-ui/react/menu'
-import { ChevronDown, Loader2, LogOut } from 'lucide-react'
+import { Cat, ChevronDown, Loader2, LogOut } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { signOut } from '#/lib/auth/auth-client'
@@ -55,6 +56,12 @@ export function UserDropdown({ user }: Props) {
                 {user.email}
               </p>
             </div>
+            <Menu.LinkItem
+              render={<Link to="/cats" />}
+              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm outline-none data-highlighted:bg-[#edf0e7]"
+            >
+              <Cat size={17} /> Kucingku
+            </Menu.LinkItem>
             <Menu.Item
               disabled={signingOut}
               onClick={handleSignOut}

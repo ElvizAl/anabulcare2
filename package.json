@@ -11,6 +11,7 @@
     "db:studio": "prisma studio",
     "typecheck": "tsc --noEmit",
     "test:auth": "node --experimental-strip-types --test tests/auth.schema.test.ts",
+    "test:cats": "node --experimental-strip-types --test tests/cat.schema.test.ts",
     "postinstall": "prisma generate",
     "dev": "vite dev --port 3000",
     "generate-routes": "vite build",

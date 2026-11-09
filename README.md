@@ -1,6 +1,6 @@
 # AnabulCare
 
-Aplikasi TanStack Start dengan autentikasi email dan kata sandi menggunakan Better Auth, Prisma 7, dan PostgreSQL. UI beranda, login, dan registrasi diadaptasi dari https://github.com/ElvizAl/last pada commit `a6ce2dfe848e6fe372b6c6e2d4d54693ecb4d77e`.
+Aplikasi TanStack Start dengan autentikasi dan profil kucing menggunakan Better Auth, Prisma 7, dan PostgreSQL. UI beranda, login, registrasi, dan Kucingku diadaptasi dari https://github.com/ElvizAl/last pada commit `a6ce2dfe848e6fe372b6c6e2d4d54693ecb4d77e`.
 
 ## Menjalankan aplikasi
 
@@ -20,7 +20,15 @@ Jangan commit `.env`. Gunakan database/schema khusus AnabulCare agar terpisah da
 - `src/lib/auth/auth-session.ts` menyediakan `getSession` dan `ensureSession` untuk melindungi fitur berikutnya. Session berlaku 7 hari, diperbarui setiap hari, dengan cache cookie 5 menit.
 - `/api/auth/$` menangani endpoint Better Auth, termasuk session dan logout. Role pengguna baru adalah `USER`; role tidak bisa diatur lewat form pendaftaran.
 
-Implementasi ini mencakup autentikasi dan UI beranda. CRUD kucing dan chatbot dari repo referensi belum dipindahkan.
+## Kucingku
+
+- `/cats` hanya dapat diakses setelah login. Link tersedia di navigasi desktop/mobile dan menu akun.
+- Tambah, pilih, edit, dan hapus profil kucing. Form dialog mencatat nama, jenis kelamin, tanggal lahir, ras, status vaksin, dan riwayat kesehatan.
+- Tanggal lahir opsional, harus berupa tanggal yang benar, dan tidak boleh di masa depan (batas hari Asia/Makassar). Nilai disimpan sebagai tanggal UTC agar tidak bergeser saat ditampilkan.
+- Semua server function memeriksa session. Pemilik diambil dari session; daftar, update, dan delete selalu dibatasi `userId` akun tersebut.
+- Hapus membutuhkan konfirmasi di halaman. Migrasi `20261109070000_cats` menambah tabel `Cat`, enum, indeks pemilik, dan foreign key ke `users`.
+
+Chatbot dari repo referensi belum dipindahkan.
 
 ## Pemeriksaan dan produksi
 
@@ -28,6 +36,7 @@ Implementasi ini mencakup autentikasi dan UI beranda. CRUD kucing dan chatbot da
 bun run typecheck
 bun run lint
 bun run test:auth
+bun run test:cats
 bun run build
 ```
 
