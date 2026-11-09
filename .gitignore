@@ -16,3 +16,5 @@ todos.json
 src/generated/prisma/
 .prisma/
 .auth-check/
+.reference-last/
+.reference-kucing/

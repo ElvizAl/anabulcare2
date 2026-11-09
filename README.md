@@ -30,6 +30,30 @@ Jangan commit `.env`. Gunakan database/schema khusus AnabulCare agar terpisah da
 
 Chatbot dari repo referensi belum dipindahkan.
 
+## Ingestion pengetahuan penyakit
+
+Ingestion langsung membaca `src/agents/document/penyakit-pages.json` dan memisahkan 56 halaman OCR menjadi 50 dokumen penyakit di memori, mengikuti alur `.reference-kucing`.
+
+- `src/agents/rag/diseases.ts`: validasi halaman, pemisahan penyakit, dan metadata sumber.
+- `src/agents/rag/embedding.ts`: model embedding Sumopod.
+- `src/agents/rag/store.ts`: koneksi Qdrant dan filter sumber.
+- `src/agents/rag/ingest.ts`: pipeline ingestion dan verifikasi data tersimpan.
+- `src/agents/rag/search.ts`: pencarian untuk memeriksa hasil retrieval.
+
+Isi `SUMOPOD_BASE_URL`, `SUMOPOD_API_KEY`, `QDRANT_URL`, dan `QDRANT_API_KEY` sesuai layanan yang digunakan. `QDRANT_COLLECTION` opsional, dengan default `anabulcare-penyakit-diseases`.
+
+```sh
+bun run rag:ingest --dry-run
+bun run rag:ingest
+bun run rag:search "kucing bersin dan mata berair"
+```
+
+Ingestion memakai Anvia dan `text-embedding-3-small` melalui Sumopod, 1536 dimensi dengan cosine similarity. Satu entri penyakit menjadi satu vector agar konteks lintas halaman tetap utuh. ID tetap membuat ingestion ulang mengganti entri yang sama. Koleksi yang sudah ada diperiksa kompatibilitas dimensi dan metric-nya.
+
+ID dokumen berupa `penyakit-01` hingga `penyakit-50`. Metadata menyimpan `source`, `title`, `diseaseId`, `diseaseName`, `page`, `pageStart`, `pageEnd`, `sourcePages`, dan `version`. Daftar halaman disimpan sebagai string seperti `"1,2"` agar kompatibel dengan metadata Anvia. Teks diawali nama dan ID penyakit, lalu memuat penanda `[Halaman N]` pada setiap bagian sumber.
+
+Sebelum upsert, ingestion memeriksa halaman berurutan, judul, dan 50 entri unik. Setelah upsert selesai, seluruh ID, teks, dan metadata dibaca ulang untuk diverifikasi. `--dry-run` hanya menampilkan daftar penyakit dan halaman, tanpa memuat koneksi embedding atau Qdrant. Pencarian memakai filter sumber yang sama dan mengembalikan lima kandidat; skor kemiripan merupakan hasil retrieval, bukan kepastian diagnosis.
+
 ## Pemeriksaan dan produksi
 
 ```sh
@@ -37,6 +61,7 @@ bun run typecheck
 bun run lint
 bun run test:auth
 bun run test:cats
+bun run test:rag
 bun run build
 ```
 
