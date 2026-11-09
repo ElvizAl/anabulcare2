@@ -12,7 +12,7 @@ export const lensClient =
         baseUrl,
         publicKey,
         secretKey,
-        serviceName: 'anabulcare',
+        serviceName: 'tugas',
       })
     : undefined
 

@@ -12,11 +12,11 @@ export const chatModel = client.completionModel({
 })
 
 const judgeClient = new OpenAIClient({
-  apiKey: process.env.OPENAI_API_KEY!,
-  baseUrl: process.env.OPENAI_BASE_URL!,
+  apiKey: process.env.EVAL_API_KEY?.trim() || process.env.OPENAI_API_KEY!,
+  baseUrl: process.env.EVAL_BASE_URL?.trim() || process.env.OPENAI_BASE_URL!,
 })
 
 export const judgeModel = judgeClient.completionModel({
-  modelId: process.env.EVAL_MODEL ?? process.env.OPENAI_MODEL!,
+  modelId: process.env.EVAL_MODEL?.trim() || process.env.OPENAI_MODEL!,
   api: 'chat',
 })

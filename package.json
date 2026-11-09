@@ -6,6 +6,8 @@
     "#/*": "./src/*"
   },
   "scripts": {
+    "eval": "bun src/agents/evals/run.ts",
+    "test:eval": "node --experimental-strip-types --test tests/eval.test.ts",
     "test:chat": "node --experimental-strip-types --test tests/chat-request.test.ts",
     "test:tools": "node --experimental-strip-types --test tests/consultation.test.ts",
     "rag:ingest": "bun src/agents/rag/ingest.ts",

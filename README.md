@@ -50,6 +50,27 @@ Agent di `src/agents/lib/agent.ts` dibuat per pengguna dan kucing, serta mendaft
 
 Pencarian menerima store dan embedding model sebagai dependency agar pengujian memakai data sintetis tanpa API eksternal. Pada runtime, agent memakai konfigurasi Qdrant dan Sumopod dari modul RAG yang sama dengan ingestion.
 
+## Eval dokumen
+
+Eval di `src/agents/evals` mengikuti `.reference-kucing`, memakai `faithfulness()` dan `runEvalCli()` bawaan Anvia dengan threshold **0,7**. Lima kasus edukasi mencakup FHV-1, FCV, ringworm, tungau telinga, dan obstruksi uretra. Setiap kasus memiliki `expected`, ID penyakit, halaman sumber, dan kutipan acuan yang divalidasi terhadap JSON OCR sebelum dijalankan.
+
+```sh
+bun run eval --list
+bun run test:eval
+bun run eval
+bun run eval fhv-gejala-dan-latensi
+```
+
+Target memakai model, prompt dasar, dan tool pengetahuan yang sama dengan chat melalui `createKnowledgeAgent`. Mode ini menjawab pertanyaan edukasi dokumen: tidak memakai profil pasien, session, atau Prisma memory dan tidak membuat data di database. Alur konsultasi pasien, triase, dan jawaban interaksi perlu diuji terpisah di chat.
+
+Judge menerima **jawaban akhir dan teks hasil `cari_penyakit` aktual**, tanpa memasukkan `expected`, kutipan acuan, seluruh JSON, pesan pengguna, atau hasil tool lain sebagai bukti. `expected` adalah acuan pembaca; faithfulness tidak mengukur kecocokan jawaban dengan `expected`, kelengkapan jawaban, maupun akurasi diagnosis. Jika agent tidak menyelesaikan jawaban atau retrieval kosong, kasus menjadi **invalid**, bukan pass.
+
+Judge memakai `EVAL_MODEL`, `EVAL_BASE_URL`, dan `EVAL_API_KEY` jika terisi; masing-masing fallback ke `OPENAI_*`. Menggunakan model judge yang sama dengan model jawaban bisa menghasilkan bias. Eval memanggil layanan model dan embedding yang dikonfigurasi serta membaca Qdrant; tidak menjalankan ingestion.
+
+Laporan JSON lengkap disimpan di `.evals/<run-id>.json` (diabaikan Git), berisi jawaban, konteks retrieval aktual, skor/alasan, rincian claim judge, usage, versi dataset SHA-256, dan status tiap kasus. Exit code: `0` semua lolos, `1` ada metric gagal, `2` ada invalid atau kegagalan konfigurasi/pelaporan. Kasus berjalan berurutan dengan timeout 180 detik per kasus, termasuk penilaian judge.
+
+Jika ketiga konfigurasi Lens terisi, tracing dan eval reporter aktif seperti referensi (`includePayloads: true`, `includeMetadata: true`, `publishInvalid: true`). Jawaban, hasil retrieval, dan metadata eval dipublikasikan ke Lens yang dikonfigurasi. Tanpa konfigurasi Lens, eval tetap berjalan dan laporannya tersimpan lokal.
+
 ## Ingestion pengetahuan penyakit
 
 Ingestion langsung membaca `src/agents/document/penyakit-pages.json` dan memisahkan 56 halaman OCR menjadi 50 dokumen penyakit di memori, mengikuti alur `.reference-kucing`.
@@ -84,6 +105,7 @@ bun run test:cats
 bun run test:rag
 bun run test:tools
 bun run test:chat
+bun run test:eval
 bun run build
 ```
 
